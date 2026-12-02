@@ -1,0 +1,25 @@
+* {
+    font-family: "Ubuntu Mono";
+}
+
+h1 {
+    font-size: 3em;
+    margin-top: 0;
+    font-weight: 700;
+    margin-bottom: 0.5em;
+}
+
+body {
+    padding: 1em;
+}
+
+.entry {
+    .timestamp {
+        font-weight: 700;
+        margin-bottom: 0.5em;
+    }
+
+    .content {
+        margin-top: 0.5em;
+    }
+}
