@@ -14,7 +14,7 @@ except: pass
 session.commit()
 
 def blog_commit(content : str, meta: str):
-    blog.execute(f"INSERT INTO blog VALUES ('{datetime.now()}', '{meta}', '{content}')")
+    blog.execute(f"INSERT INTO blog VALUES ('{datetime.now()}', '{meta}', '{content.replace("\"","'")}')")
     blog.commit()
 
 def get_history():
