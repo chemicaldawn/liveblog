@@ -1,5 +1,10 @@
 * {
     font-family: "Ubuntu Mono";
+    color: white
+}
+
+body {
+    background-color: black;
 }
 
 h1 {
@@ -22,4 +27,49 @@ body {
     .content {
         margin-top: 0.5em;
     }
+}
+
+div.text {
+    .timestamp {
+        color: rgb(173, 190, 167);
+    }
+}
+
+div.substance {
+    .timestamp {
+        color: rgb(223, 172, 208);
+    }
+}
+
+div.food {
+    .timestamp {
+        color: rgb(173, 198, 226);
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.5em;
+    width: 25em;
+}
+
+input {
+    margin-bottom: 0.5em;
+    color: black;
+}
+
+select {
+    color: black;
+}
+
+button {
+    color: black;
+}
+
+textarea {
+    width: 25em;
+    height: 5em;
+    margin-bottom: 0.5em;
+    color: black;
 }

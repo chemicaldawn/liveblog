@@ -1,10 +1,11 @@
-from fastapi import FastAPI, Response, Request
+from fastapi import FastAPI, Response, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from htpy import body, h1, head, html, div, li, title, ul, p, form, label, input, button, style, link
+from htpy import div, h1, pre, html, head, body, link, pre, form, button, input, textarea, select, option, p
 import database
 import authorization
 import random
+from typing import Annotated
 
 app = FastAPI()
 key = authorization.get_key()
@@ -24,55 +25,69 @@ def template(content):
     ])
 
 def blog():
-    return div[
-        h1["dawnstream console"],
-        p[
-            [div(class_="entry")[p(class_="timestamp")[item[0][:19]], p(class_="content")[item[1]]] for item in reversed(database.get_history())]
-        ]
-    ]
+    return template(div[
+        h1["dawnstream"],
+        [div(class_=f"entry {item[1]}")[p(class_=f"timestamp")[item[0][:19]], pre(class_="content")[item[2]]] for item in reversed(database.get_history())]
+    ])
 
-@app.get("/", response_class = HTMLResponse)
-def serve_blog():
-    return template(blog())
-
-@app.get("/login", response_class = HTMLResponse)
-def serve_login():
+def login():
     return template(div[
         form(method="post", action="/authenticate")[
             div(".field")[
-                label(for_="key")["secret key"],
                 input(id="key", name="key", required=True),
             ],
             button(type="submit")["submit"],
         ]
     ])
 
-@app.get("/console", response_class = HTMLResponse)
-def serve_login():
+def console():
     return template(div[
         form(method="post", action="/post")[
             div(".field")[
-                label(for_="content")["content"],
-                input(id="content", name="content", required=True),
+                textarea(id="content", name="content", required=True),
+                select(name="meta", id="meta", required=True)[
+                    option(value="text")["text"],
+                    option(value="substance")["food"],
+                    option(value="substance")["substance"]
+                ]
             ],
             button(type="submit")["submit"],
         ]
     ])
 
-@app.post("/post")
-async def post_blog(request: Request):
+@app.get("/", response_class = HTMLResponse)
+def serve_blog():
+    return blog()
+
+@app.get("/login", response_class = HTMLResponse)
+def serve_login():
+    return login()
+
+@app.get("/console", response_class = HTMLResponse)
+def serve_console(request: Request):
+    if request.cookies.get("session") is None:
+        return
     val = int(request.cookies.get("session"))
     if (database.session_verify(val)):
-        content = (await request.body()).decode("utf-8")[8:]
-        print(content)
-        database.blog_commit(content)
+        return console()
 
-@app.post("/authenticate")
+@app.post("/post", response_class = HTMLResponse)
+async def post_blog(content: Annotated[str, Form()], meta: Annotated[str, Form()], request: Request):
+    if request.cookies.get("session") is None:
+        return
+    val = int(request.cookies.get("session"))
+    if (database.session_verify(val)):
+        database.blog_commit(content, meta)
+        return blog()
+
+@app.post("/authenticate", response_class = HTMLResponse)
 async def authenticate(request: Request, response: Response):
     att_key = (await request.body()).decode("utf-8")
     if ("key=" + key) == att_key:
         val = random.getrandbits(128)
         response.set_cookie(key="session", value=val, max_age=3600 * 192)
         database.session_commit(val)
-        return {"message": "authentication successful"}
+        return console()
+    else:
+        return blog()
     

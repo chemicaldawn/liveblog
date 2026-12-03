@@ -5,7 +5,7 @@ from datetime import datetime
 blog = sqlite3.connect("blog.db", check_same_thread=False)
 session = sqlite3.connect("session.db", check_same_thread=False)
 
-try: blog.execute("CREATE TABLE blog(date, content)")
+try: blog.execute("CREATE TABLE blog(date, meta, content)")
 except: pass
 blog.commit()
 
@@ -13,12 +13,12 @@ try: session.execute("CREATE TABLE session(id)")
 except: pass
 session.commit()
 
-def blog_commit(content : str):
-    blog.execute(f"INSERT INTO blog VALUES ('{datetime.now()}', '{content}')")
+def blog_commit(content : str, meta: str):
+    blog.execute(f"INSERT INTO blog VALUES ('{datetime.now()}', '{meta}', '{content}')")
     blog.commit()
 
 def get_history():
-    req = blog.execute("SELECT date, content FROM blog")
+    req = blog.execute("SELECT date, meta, content FROM blog")
     return req.fetchall()
 
 def session_commit(id: int):
@@ -28,7 +28,6 @@ def session_commit(id: int):
 def session_verify(id):
     req = session.execute("SELECT id FROM session")
     ids = req.fetchall()
-    print(ids)
     if (str(id),) in ids:
         return True
     return False
