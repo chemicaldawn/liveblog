@@ -13,6 +13,10 @@ try: session.execute("CREATE TABLE session(id)")
 except: pass
 session.commit()
 
+try: session.execute("CREATE TABLE replies(date, content)")
+except: pass
+session.commit()
+
 def blog_commit(content : str, meta: str):
     blog.execute(f"INSERT INTO blog VALUES (\"{datetime.now()}\", \"{meta}\", \"{content}\")")
     blog.commit()

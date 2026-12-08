@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Response, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from htpy import div, h1, pre, html, head, body, link, pre, form, button, input, textarea, select, option, p
+from htpy import div, h1, pre, html, head, body, link, pre, form, button, input, textarea, select, option, p, script
 import database
 import authorization
 import random
@@ -15,13 +15,18 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 def template(content):
     return str(html[
         head[
-            link(href="/static/style.css", rel="stylesheet"),
+            link(href="/static/style.css?v=1.2", rel="stylesheet"),
+            script(src="/static/script.js"),
             link(rel="preconnect", href="https://fonts.googleapis.com"),
             link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=True),
             link(href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet"),
             link(href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet")
         ],
-        body[
+        body(onload="")[
+            div(style="display: flex; flex-direction: row; gap: 0.5rem")[
+                h1["dawnstream"],
+                h1(style="color: rgb(50,50,50)")["v0.3"]
+            ],
             content
         ]
     ])
@@ -40,18 +45,17 @@ def dstring(date : str):
 
 def blog():
     return template(div[
-        div(style="display: flex; flex-direction: row; gap: 0.5rem")[
-            h1["dawnstream"],
-            h1(style="color: rgb(50,50,50)")["v0.2"]
-        ],
-        [div(class_=f"entry {item[1]}")[
-            p(class_=f"timestamp")[
-                dstring(item[0][:19])
-            ],
-            pre(class_="content")[
-                item[2].lower()
-            ],
-        ] for item in reversed(database.get_history())]
+        [
+            div(class_=f"entry {item[1]}")[
+                p(class_=f"timestamp")[
+                    dstring(item[0][:19])
+                ],
+                pre(class_="content")[
+                    item[2].lower()
+                ],
+            ] for item in reversed(database.get_history())
+        ]
+    
     ])
 
 def login():
