@@ -1,10 +1,11 @@
 * {
-    font-family: "Ubuntu Mono";
+    font-family: "Literata";
     color: white
 }
 
 body {
     background-color: black;
+    font-size: 1.1em;
 }
 
 pre {
@@ -12,24 +13,30 @@ pre {
 }
 
 h1 {
-    font-size: 3em;
+    font-family: "Literata";
+    font-size: 3rem;
     margin-top: 0;
     font-weight: 700;
     margin-bottom: 0.5em;
 }
 
 body {
-    padding: 1em;
+    padding: 1rem;
 }
 
 .entry {
     .timestamp {
-        font-weight: 700;
-        margin-bottom: 0.5em;
+        font-weight: 400;
+        font-family: 'Ubuntu Mono';
+        margin-top: 0rem;
+        margin-bottom: 0rem;
     }
 
+    padding-left: 0.625rem;
+
     .content {
-        margin-top: 0.5em;
+        margin-top: 0rem;
+        margin-bottom: 1.5rem;
     }
 }
 
@@ -37,18 +44,24 @@ div.text {
     .timestamp {
         color: rgb(173, 190, 167);
     }
+
+    border-left: 2px solid rgb(173, 190, 167);
 }
 
 div.substance {
     .timestamp {
         color: rgb(223, 172, 208);
     }
+
+    border-left: 2px solid rgb(223, 172, 208);
 }
 
 div.food {
     .timestamp {
         color: rgb(173, 198, 226);
     }
+
+    border-left: 2px solid rgb(173, 198, 226);
 }
 
 .field {

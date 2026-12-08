@@ -5,6 +5,7 @@ from htpy import div, h1, pre, html, head, body, link, pre, form, button, input,
 import database
 import authorization
 import random
+from datetime import datetime
 from typing import Annotated
 
 app = FastAPI()
@@ -17,6 +18,7 @@ def template(content):
             link(href="/static/style.css", rel="stylesheet"),
             link(rel="preconnect", href="https://fonts.googleapis.com"),
             link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=True),
+            link(href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet"),
             link(href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet")
         ],
         body[
@@ -24,10 +26,32 @@ def template(content):
         ]
     ])
 
+def dtime(date):
+    date = date.split(" ")
+    cdate = date[0].split("-")
+    time = date[1].split(":")
+    return datetime(int(cdate[0]),int(cdate[1]),int(cdate[2]),int(time[0]),int(time[1]),int(time[2]))
+
+def dstring(date : str):
+    dt = dtime(date)
+    if (dt.date() == datetime.now().date()):
+        return f"{dt:%I:%M %p}".lower()
+    return f"{dt:%I:%M %p, %b %d %Y}".lower()
+
 def blog():
     return template(div[
-        h1["dawnstream"],
-        [div(class_=f"entry {item[1]}")[p(class_=f"timestamp")[item[0][:19]], pre(class_="content")[item[2]]] for item in reversed(database.get_history())]
+        div(style="display: flex; flex-direction: row; gap: 0.5rem")[
+            h1["dawnstream"],
+            h1(style="color: rgb(50,50,50)")["v0.2"]
+        ],
+        [div(class_=f"entry {item[1]}")[
+            p(class_=f"timestamp")[
+                dstring(item[0][:19])
+            ],
+            pre(class_="content")[
+                item[2].lower()
+            ],
+        ] for item in reversed(database.get_history())]
     ])
 
 def login():
