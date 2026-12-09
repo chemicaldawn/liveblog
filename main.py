@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import Annotated
 import starlette.status as status
 from itertools import pairwise
+import math
 
 app = FastAPI()
 key = authorization.get_key()
@@ -60,10 +61,10 @@ def interpolate(entries : list):
     return to_return
 
 def time_transform(diff):
-    diff = float(max(0, diff - 4800))
+    diff = float(max(0, diff - 3600))
     diff /= 560
     diff += 1
-    return diff
+    return math.log(diff, 2) + 1
 
 def dtime(date):
     date = date.split(" ")
