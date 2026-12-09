@@ -5,7 +5,7 @@ from datetime import datetime
 blog = sqlite3.connect("blog.db", check_same_thread=False)
 session = sqlite3.connect("session.db", check_same_thread=False)
 
-try: blog.execute("CREATE TABLE blog(date, meta, content)")
+try: blog.execute("CREATE TABLE blog(date, meta, content, file)")
 except: pass
 blog.commit()
 
@@ -17,8 +17,8 @@ try: session.execute("CREATE TABLE replies(date, content)")
 except: pass
 session.commit()
 
-def blog_commit(content : str, meta: str):
-    blog.execute(f"INSERT INTO blog VALUES (\"{datetime.now()}\", \"{meta}\", \"{content}\")")
+def blog_commit(content : str, meta: str, filename: str):
+    blog.execute(f"INSERT INTO blog VALUES (\"{datetime.now()}\", \"{meta}\", \"{content.replace("\"","'")}\", \"{filename}\")")
     blog.commit()
 
 def get_history():

@@ -1,31 +1,45 @@
 from fastapi import FastAPI, Response, Request, Form
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from htpy import div, h1, pre, html, head, body, link, pre, form, button, input, textarea, select, option, p, script
+from json import load
+from htpy import div, h1, pre, html, head, body, link, pre, form, button, input, textarea, select, option, p, script, img, style
 import database
 import authorization
 import random
 from datetime import datetime
 from typing import Annotated
+import starlette.status as status
 
 app = FastAPI()
 key = authorization.get_key()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
+config = load(open("config.json","r"))
+
 def template(content):
     return str(html[
         head[
-            link(href="/static/style.css?v=1.2", rel="stylesheet"),
+            link(href=f"/static/style.css?v={config["version"]}", rel="stylesheet"),
             script(src="/static/script.js"),
+            style()[
+                f"""
+                * {{
+                    font-family: {config["font-serif"]};
+                }}
+
+                .monospace {{
+                    font-family: {config["font-mono"]};
+                }}
+                """
+            ],
             link(rel="preconnect", href="https://fonts.googleapis.com"),
             link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=True),
-            link(href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet"),
-            link(href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet")
+            *[link(href=f"https://fonts.googleapis.com/css2?family={ff}:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet") for ff in config["fonts"]]
         ],
         body(onload="")[
             div(style="display: flex; flex-direction: row; gap: 0.5rem")[
-                h1["dawnstream"],
-                h1(style="color: rgb(50,50,50)")["v0.3"]
+                h1[config["title"]],
+                h1(id="version")[f"v{config["version"]}"]
             ],
             content
         ]
@@ -47,7 +61,7 @@ def blog():
     return template(div[
         [
             div(class_=f"entry {item[1]}")[
-                p(class_=f"timestamp")[
+                p(class_=f"timestamp monospace")[
                     dstring(item[0][:19])
                 ],
                 pre(class_="content")[
@@ -73,9 +87,10 @@ def console():
         form(method="post", action="/post")[
             div(".field")[
                 textarea(id="content", name="content", required=True),
+                input(name="file", type="file"),
                 select(name="meta", id="meta", required=True)[
                     option(value="text")["text"],
-                    option(value="substance")["food"],
+                    option(value="food")["food"],
                     option(value="substance")["substance"]
                 ]
             ],
@@ -105,8 +120,8 @@ async def post_blog(content: Annotated[str, Form()], meta: Annotated[str, Form()
         return
     val = int(request.cookies.get("session"))
     if (database.session_verify(val)):
-        database.blog_commit(content, meta)
-        return blog()
+        database.blog_commit(content, meta, "")
+        return RedirectResponse("/", status_code=status.HTTP_302_FOUND)
 
 @app.post("/authenticate", response_class = HTMLResponse)
 async def authenticate(request: Request, response: Response):
@@ -115,7 +130,7 @@ async def authenticate(request: Request, response: Response):
         val = random.getrandbits(128)
         response.set_cookie(key="session", value=val, max_age=3600 * 192)
         database.session_commit(val)
-        return console()
+        return RedirectResponse("/console", status_code=status.HTTP_302_FOUND)
     else:
-        return blog()
+        return RedirectResponse("/", status_code=status.HTTP_302_FOUND)
     
