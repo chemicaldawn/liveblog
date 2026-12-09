@@ -24,7 +24,7 @@ h1 {
 }
 
 h1#version {
-    color: #CFC3A7;
+    color: #c9ba98;
 }
 
 .entry {
@@ -34,9 +34,7 @@ h1#version {
         margin-bottom: 1vh;
     }
 
-    border-radius: 4px;
     padding: 1.25vh;
-    margin-bottom: 2vh;
     background-color: #212a22;
     box-shadow: 0.15vh 0.15vh 0.5vh rgba(0, 0, 0, 0.131);
 
@@ -46,6 +44,14 @@ h1#version {
     }
 
     user-select: none;
+}
+
+.joiner {
+    border-left: 0.3vh dashed #495541;
+}
+
+.spacer {
+    height: 2vh;
 }
 
 div.text {
@@ -80,9 +86,10 @@ div.food {
 }
 
 input {
-    color: white;
-    background-color: black;
-    border: 2px solid white;
+    color: black;
+    background-color: #EAE5D8;
+    border: none;
+    border-radius: 0.75vh;
 }
 
 select {
@@ -92,18 +99,20 @@ select {
 }
 
 button {
-    color: white;
+    color: #EAE5D8;
     background-color: rgb(55,55,55);
-    border: 2px solid white;
+    border: none;
+    border-radius: 0.75vh;
+    padding: 0.5vh;
 }
 
 textarea {
-    height: 8rem;
-    margin-bottom: 0.5em;
-    border: 2px solid white;
-    box-sizing: border-box;
-    color: white;
-    background-color: black;
+    color: #EAE5D8;
+    background-color: #212a22;
+    border: none;
+    border-radius: 0.75vh;
+    padding: 1vh;
+    height: 10rem;
     width: 100%;
 }
 

@@ -9,6 +9,7 @@ import random
 from datetime import datetime
 from typing import Annotated
 import starlette.status as status
+from itertools import pairwise
 
 app = FastAPI()
 key = authorization.get_key()
@@ -45,6 +46,25 @@ def template(content):
         ]
     ])
 
+def interpolate(entries : list):
+    to_return = []
+    for a, b in pairwise(entries):
+        to_return.append(a)
+        d1 = dtime(a[0][:19])
+        d2 = dtime(b[0][:19])
+
+        diff = (d2 - d1).total_seconds()
+        to_return.append(f"joiner-{diff}")
+
+    to_return.append(entries[-1])
+    return to_return
+
+def time_transform(diff):
+    diff = float(max(0, diff - 4800))
+    diff /= 560
+    diff += 1
+    return diff
+
 def dtime(date):
     date = date.split(" ")
     cdate = date[0].split("-")
@@ -67,7 +87,9 @@ def blog():
                 pre(class_="content")[
                     item[2].lower()
                 ],
-            ] for item in reversed(database.get_history())
+            ] if type(item) == tuple 
+              else div(class_="joiner", style=f"height: {time_transform(float(item.split("-")[1]))}vh") 
+             for item in reversed(interpolate(database.get_history()))
         ]
     
     ])
