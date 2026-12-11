@@ -147,13 +147,14 @@ async def post_blog(content: Annotated[str, Form()], meta: Annotated[str, Form()
         return RedirectResponse("/", status_code=status.HTTP_302_FOUND)
 
 @app.post("/authenticate", response_class = HTMLResponse)
-async def authenticate(request: Request, response: Response):
+async def authenticate(request: Request):
     att_key = (await request.body()).decode("utf-8")
     if ("key=" + key) == att_key:
         val = random.getrandbits(128)
-        response.set_cookie(key="session", value=val, max_age=3600 * 192)
         database.session_commit(val)
-        return RedirectResponse("/console", status_code=status.HTTP_302_FOUND)
+        response = RedirectResponse("/console", status_code=status.HTTP_302_FOUND)
+        response.set_cookie(key="session", value=val, max_age=3600 * 192)
+        return response
     else:
         return RedirectResponse("/", status_code=status.HTTP_302_FOUND)
     

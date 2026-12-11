@@ -1,10 +1,10 @@
 * {
-    color: #EAE5D8
+    color: #EAE5D8;
+    font-size: 2vh;
 }
 
 body {
     background-color: #181d17;
-    font-size: 2vh;
     padding: 2vh;
     padding-top: 2.3vh;
 }
@@ -89,7 +89,6 @@ input {
     color: black;
     background-color: #EAE5D8;
     border: none;
-    border-radius: 0.75vh;
 }
 
 select {
@@ -102,7 +101,6 @@ button {
     color: #EAE5D8;
     background-color: rgb(55,55,55);
     border: none;
-    border-radius: 0.75vh;
     padding: 0.5vh;
 }
 
@@ -110,7 +108,6 @@ textarea {
     color: #EAE5D8;
     background-color: #212a22;
     border: none;
-    border-radius: 0.75vh;
     padding: 1vh;
     height: 10rem;
     width: 100%;
