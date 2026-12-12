@@ -36,14 +36,16 @@ def template(content):
             ],
             link(rel="preconnect", href="https://fonts.googleapis.com"),
             link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=True),
-            *[link(href=f"https://fonts.googleapis.com/css2?family={ff}:ital,wght@0,400;0,700;1,400;1,700&display=swap", rel="stylesheet") for ff in config["fonts"]]
+            *[link(href=f"https://fonts.googleapis.com/css2?family={ff}:ital,wght@0,400;0,700;0,1000;1,400;1,700&display=swap", rel="stylesheet") for ff in config["fonts"]]
         ],
         body(onload="")[
-            div(style="display: flex; flex-direction: row; gap: 0.5rem")[
-                h1[config["title"]],
-                h1(id="version")[f"v{config["version"]}"]
+            div(id="header", class_="monospace", style="display: flex; flex-direction: row; gap: 2vh")[
+                h1(class_="monospace")[config["title"]],
+                h1(id="version", class_="monospace")[f"u{config["version"]}"]
             ],
-            content
+            div(id="content")[
+                content
+            ]
         ]
     ])
 
@@ -82,8 +84,11 @@ def blog():
     return template(div[
         [
             div(class_=f"entry {item[1]}")[
-                p(class_=f"timestamp monospace")[
-                    dstring(item[0][:19])
+                div(class_="bar")[
+                    div(class_="light"),
+                    p(class_=f"timestamp monospace")[
+                        dstring(item[0][:19])
+                    ],
                 ],
                 pre(class_="content")[
                     item[2].lower()
@@ -112,9 +117,14 @@ def console():
                 textarea(id="content", name="content", required=True),
                 input(name="file", type="file"),
                 select(name="meta", id="meta", required=True)[
-                    option(value="text")["text"],
-                    option(value="food")["food"],
-                    option(value="substance")["substance"]
+                    option(value="amazing")["amazing"],
+                    option(value="good")["good"],
+                    option(value="mediumgood")["mediumgood"],
+                    option(value="medium")["medium"],
+                    option(value="mediumbad")["mediumbad"],
+                    option(value="bad")["bad"],
+                    option(value="terrible")["terrible"],
+                    option(value="confused")["confused"]
                 ]
             ],
             button(type="submit")["submit"],

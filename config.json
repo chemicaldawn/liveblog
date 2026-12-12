@@ -1,11 +1,11 @@
 {
     "title": "dawnstream",
-    "version" : 0.5,
+    "version" : 0.6,
 
     "fonts" : [
         "Newsreader",
         "Ubuntu+Mono"
     ],
-    "font-serif" : "Newsreader",
+    "font-serif" : "Ubuntu Mono",
     "font-mono" : "Ubuntu Mono"
 }
