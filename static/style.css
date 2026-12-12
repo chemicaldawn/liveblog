@@ -4,6 +4,24 @@
 }
 
 @font-face {
+  font-family: "Architype";
+  src:
+    url("fonts/architype.woff") format("woff")
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src:
+    url("fonts/helveticaneueregular.woff") format("woff")
+}
+
+@font-face {
+  font-family: "Helvetica Neue Bold";
+  src:
+    url("fonts/helveticaneue.woff") format("woff")
+}
+
+@font-face {
   font-family: "7Seg";
   src:
     url("fonts/7segment.woff") format("woff")
@@ -17,12 +35,20 @@
     box-shadow: 0px 0.3vh 1vh  rgba(0, 0, 0, 0.98);
 
     h1 {
+        line-height: 0.8;
+        margin-top: 1vh;
+        font-size: 7vh;
+        font-weight: 500;
+        font-family: "Architype";
         color: #1e1819;
-        margin: 0;
+        margin-bottom: 0;
     }
 
     h1#version {
         font-family: "7Seg";
+        line-height: 1;
+        margin-top: 0;
+        height: min-content;
         font-size: 5vh;
         font-weight: 400;
         color: rgb(47, 179, 76);
@@ -62,6 +88,9 @@ h1 {
 
     .timestamp {
         color: #1e1819;
+        font-family: "Helvetica Neue Bold";
+        line-height: 1;
+        font-size: 1.8vh;
     }
 
     border-left: 0.3vh solid #c9ba98;
@@ -96,10 +125,12 @@ h1 {
     box-shadow: 0px 0px 0.5vh  rgba(0, 0, 0, 0.472);
 
     .content {
-        padding: 0.75vh;
+        padding: 1vh;
         padding-left: 1vh;
 
-        font-size: 2vh;
+        font-family: "Helvetica Neue";
+        font-weight: 400;
+        font-size: 1.9vh;
     }
 
     user-select: none;
@@ -108,56 +139,56 @@ h1 {
 .entry.amazing {
     .light {
         background-color: rgb(0, 147, 32);
-        box-shadow: 0px 0px 0.3vh rgba(50, 180, 30, 0.679);
+        box-shadow: 0px 0px 0.2vh rgba(50, 180, 30, 0.679);
     }
 }
 
 .entry.good {
     .light {
         background-color: rgb(50, 180, 30);
-        box-shadow: 0px 0px 0.3vh rgba(50, 180, 30, 0.679);
+        box-shadow: 0px 0px 0.2vh rgba(50, 180, 30, 0.679);
     }
 }
 
 .entry.mediumgood {
     .light {
         background-color: rgb(173, 227, 66);
-        box-shadow: 0px 0px 0.3vh rgba(173, 227, 66, 0.656);
+        box-shadow: 0px 0px 0.2vh rgba(173, 227, 66, 0.656);
     }
 }
 
 .entry.medium {
     .light {
         background-color: rgb(246, 248, 87);
-        box-shadow: 0px 0px 0.3vh rgba(245, 248, 87, 0.701);
+        box-shadow: 0px 0px 0.2vh rgba(245, 248, 87, 0.701);
     }
 }
 
 .entry.mediumbad {
     .light {
         background-color: rgb(248, 178, 87);
-        box-shadow: 0px 0px 0.3vh rgba(248, 178, 87, 0.688);
+        box-shadow: 0px 0px 0.2vh rgba(248, 178, 87, 0.688);
     }
 }
 
 .entry.bad {
     .light {
         background-color: rgb(248, 98, 87);
-        box-shadow: 0px 0px 0.3vh rgba(248, 98, 87, 0.691);
+        box-shadow: 0px 0px 0.2vh rgba(248, 98, 87, 0.691);
     }
 }
 
 .entry.terrible {
     .light {
         background-color: rgb(167, 22, 12);
-        box-shadow: 0px 0px 0.3vh rgba(255, 21, 4, 0.691)
+        box-shadow: 0px 0px 0.2vh rgba(255, 21, 4, 0.691)
     }
 }
 
 .entry.confused {
     .light {
         background-color: rgb(207, 207, 207);
-        box-shadow: 0px 0px 0.3vh rgba(186, 186, 186, 0.691)
+        box-shadow: 0px 0px 0.2vh rgba(186, 186, 186, 0.691)
     }
 }
 
