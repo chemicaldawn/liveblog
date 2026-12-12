@@ -39,7 +39,7 @@
 }
 
 body {
-    background-color: #1e1819;
+    background-color: #221b18;
     margin: 0;
 }
 
@@ -76,9 +76,9 @@ h1 {
         .light {
             width: 1.5vh;
             height: 1.5vh;
-            background-color: rgb(0, 0, 0);
+            background-color: #221b18;
             box-sizing: border-box;
-            border: 0.25vh solid #1e1819;
+            border: 0.25vh solid #221b18;
             border-radius: 1vh;
             margin-top: 0.75vh;
             margin-left: 0.25vh;
@@ -92,7 +92,7 @@ h1 {
         }
     }
 
-    background-color: #2e2527;
+    background-color: #342826;
     box-shadow: 0px 0px 0.5vh  rgba(0, 0, 0, 0.472);
 
     .content {
@@ -156,13 +156,13 @@ h1 {
 
 .entry.confused {
     .light {
-        background-color: rgb(85, 133, 211);
-        box-shadow: 0px 0px 0.3vh rgba(50, 157, 245, 0.691)
+        background-color: rgb(207, 207, 207);
+        box-shadow: 0px 0px 0.3vh rgba(186, 186, 186, 0.691)
     }
 }
 
 .joiner {
-    border-left: 0.3vh dashed #a79a7c;
+    border-left: 0.3vh dashed #d0bc98;
 }
 
 .spacer {
